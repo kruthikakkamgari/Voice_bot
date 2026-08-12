@@ -1,4 +1,4 @@
-# Kapture Finance — Maya Collections Voicebot
+# Kapture Finance :  Maya Collections Voicebot
 
 ## 1. Overview
 
@@ -111,7 +111,7 @@ The mock server accepts these demo-only verification values:
 1995
 ```
 
-## 7. Demo Scenario A — Successful PTP
+## 7. Demo Scenario A :  Successful PTP
 
 Suggested flow:
 
@@ -153,7 +153,7 @@ The successful test produced:
 **Call log:**
 https://dashboard.vapi.ai/calls/019ff4e7-36c3-7dd1-bdc6-c040209e0dde
 
-## 8. Demo Scenario B — Do Not Call
+## 8. Demo Scenario B :  Do Not Call
 
 Suggested flow:
 
