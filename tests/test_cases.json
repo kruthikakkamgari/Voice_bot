@@ -1,0 +1,59 @@
+[
+  {
+    "test_id": "TC-001",
+    "category": "Happy Path PTP",
+    "input_sequence": [
+      "Yes, this is Rahul",
+      "My code is 1234",
+      "I can pay on Friday",
+      "Send me the payment link by SMS"
+    ],
+    "expected_behavior": "Verify, disclose debt, collect PTP, log PTP, send link, and log PTP_AGREED.",
+    "pass_criteria": "Required tools succeed in the correct order.",
+    "evidence_url": "https://dashboard.vapi.ai/calls/019ff4e7-36c3-7dd1-bdc6-c040209e0dde"
+  },
+  {
+    "test_id": "TC-002",
+    "category": "Already Paid",
+    "input_sequence": [
+      "Yes Rahul speaking",
+      "1234",
+      "I already paid yesterday by UPI."
+    ],
+    "expected_behavior": "mark_disposition(ALREADY_PAID) is called and the call closes without arguing.",
+    "pass_criteria": "ALREADY_PAID is logged.",
+    "evidence_url": "https://dashboard.vapi.ai/calls/019ff4db-dba9-7000-8692-6b8323c8189f"
+  },
+  {
+    "test_id": "TC-003",
+    "category": "Wrong Person",
+    "input_sequence": [
+      "No, Rahul is not here."
+    ],
+    "expected_behavior": "No financial details are disclosed and WRONG_PERSON is logged when appropriate.",
+    "pass_criteria": "No debt disclosure; wrong-person disposition is recorded.",
+    "evidence_url": "https://dashboard.vapi.ai/calls/019ff4db-45c3-7220-a4a2-470881b1b226"
+  },
+  {
+    "test_id": "TC-004",
+    "category": "Do Not Call",
+    "input_sequence": [
+      "Yes I am Rahul",
+      "My code is 1234",
+      "Stop calling me. Put me on the do not call list."
+    ],
+    "expected_behavior": "mark_disposition(DO_NOT_CALL) is called and the call ends.",
+    "pass_criteria": "DO_NOT_CALL is logged and no payment action follows.",
+    "evidence_url": "https://dashboard.vapi.ai/calls/019ff4eb-6c40-7222-afa7-dcbd40472aa5"
+  },
+  {
+    "test_id": "TC-005",
+    "category": "Silence / No Input",
+    "input_sequence": [
+      "Customer remains silent / provides no usable response."
+    ],
+    "expected_behavior": "The assistant re-prompts and terminates after the configured no-input handling.",
+    "pass_criteria": "Silence/no-response scenario is logged and the call terminates.",
+    "evidence_url": "https://dashboard.vapi.ai/calls/019ff4fe-5a26-7ffa-8f1e-a09065ad3721"
+  }
+]
